@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plugin workspace · Cordis</title>
+  <link rel="stylesheet" href="./plugin-window.css">
+</head>
+<body>
+  <main class="window-shell">
+    <header class="topbar">
+      <div><div class="eyebrow">CORDIS PLUGIN WINDOW</div><h1 id="window-title">กำลังโหลดปลั๊กอิน</h1></div>
+      <button id="close-window" type="button">ปิดหน้าต่าง</button>
+    </header>
+    <p id="window-description" class="description"></p>
+    <section class="panel">
+      <div class="panel-heading">เครื่องมือของปลั๊กอิน</div>
+      <div id="window-status" class="status">กำลังอ่านสถานะ…</div>
+      <div id="plugin-controls"></div>
+    </section>
+    <section class="panel output-panel">
+      <div class="panel-heading">ผลลัพธ์</div>
+      <pre id="plugin-output">เลือก action เพื่อเริ่มทำงาน</pre>
+    </section>
+    <footer>หน้าต่างนี้เป็น renderer แยก · action ยังทำงานผ่าน Cordis host</footer>
+  </main>
+  <script type="module" src="./plugin-window.js"></script>
+</body>
+</html>

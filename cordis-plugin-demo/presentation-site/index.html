@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cordis Plugin Lab</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="nav"><a href="#top">CORDIS / PLUGIN LAB</a><nav><a href="#flow">การทำงาน</a><a href="#plugin">ปลั๊กอิน</a><a href="#manifest">ตั้งค่า</a><a href="#run">รีเฟรช</a></nav></header><main id="top">
+<section class="hero"><p class="eyebrow">DESKTOP DEMO · CORDIS 4.0.0-RC.15</p><h1>เพิ่มความสามารถให้แอป<br><span>ผ่านปลั๊กอินที่ถอดออกได้</span></h1><p>เดโมแอปแชตที่ใช้ Cordis จัดการบริการ, hook และวงจรชีวิตของส่วนเสริม</p><a class="button" href="../README_TH.md">คู่มือโปรเจกต์</a><p class="muted">คำตอบเป็นข้อมูลจำลองในเครื่อง ไม่มีการเชื่อมต่อบริการภายนอก</p></section>
+<section class="section" id="flow"><p class="eyebrow">01 / ARCHITECTURE</p><h2>ข้อความเดินทางผ่านระบบอย่างไร</h2><div class="flow"><article><b>แอปหลัก</b><p>สร้าง Cordis Context และติดตั้ง AgentCore เพื่อให้บริการ <code>agent</code></p></article><i>→</i><article><b>ปลั๊กอิน</b><p>ประกาศ <code>inject: ['agent']</code> แล้วลงทะเบียน event</p></article><i>→</i><article><b>Waterfall hook</b><p>รับ request เรียก <code>next()</code> ให้ core ทำงาน แล้วแก้ผลลัพธ์</p></article><i>→</i><article><b>หน้าจอ</b><p>แสดงคำตอบ, trace และ UI จากปลั๊กอิน</p></article></div><div class="diagram">ผู้ใช้ส่งข้อความ　→　ctx.waterfall agent:reply　→　Echo enhancer　→　AgentCore　→　คำตอบ + trace</div></section>
+<section class="section split" id="plugin"><div><p class="eyebrow">02 / PLUGIN</p><h2>ปลั๊กอินที่ติดตั้งและถอดได้</h2><p>Echo enhancer เพิ่ม UI ของตัวเอง, รับ event, ใช้ service จากแอป และ hook การสร้างคำตอบ</p><ul><li><code>inject</code> ขอใช้ service จาก host</li><li><code>ctx.provide</code> เปิด service ให้ plugin อื่น</li><li><code>ctx.on</code> รับ event และ action จากหน้า UI</li><li><code>ctx.effect</code> ผูก UI กับ lifecycle ของ Cordis</li></ul><a href="../desktop-demo/plugins/echo-addon/plugin.mjs">เปิด source ของ Echo enhancer ↗</a></div><pre><code>export default {
+  name: 'echo-addon',
+  inject: ['agent'],
+  apply(ctx, config) {
+    ctx.on('agent:reply', (request, next) => {
+      request.trace.push('ก่อนเรียก core')
+      return Promise.resolve(next()).then(result => ({
+        ...result,
+        text: result.text + config.suffix,
+      }))
+    })
+  },
+}</code></pre></section>
+<section class="section" id="manager"><p class="eyebrow">PLUGIN MANAGER</p><h2>ติดตั้งและตั้งค่าจากหน้าเดียว</h2><p>เลือกปลั๊กอินเพื่อตรวจชื่อ คำอธิบาย การตั้งค่า และสิทธิ์ที่ประกาศใน manifest จากนั้นบันทึกเพื่อโหลดปลั๊กอินใหม่</p><figure class="plugin-shot"><img src="assets/plugin-manager.png" alt="หน้า Plugin Manager แสดง Echo Enhancer การตั้งค่า และสิทธิ์จาก manifest"><figcaption>ภาพหน้าจอจากแอป Electron จริง · หน้าจัดการปลั๊กอิน</figcaption></figure></section>
+<section class="section split" id="manifest"><div><p class="eyebrow">PLUGIN.JSON</p><h2>ข้อมูลปลั๊กอินอยู่ใน manifest</h2><p>หน้าจัดการอ่านชื่อ เวอร์ชัน คำอธิบาย icon สิทธิ์ที่ประกาศ และ schema สำหรับสร้างฟอร์ม config อัตโนมัติ บันทึก config แล้ว Cordis จะโหลด Fiber ใหม่</p><p>รายการสิทธิ์ใช้แสดงให้ผู้ใช้ตรวจสอบ ขณะนี้ยังไม่มี sandbox บังคับสิทธิ์</p></div><pre><code>{
+  "id": "echo-addon",
+  "name": "Echo Enhancer",
+  "version": "1.2.0",
+  "iconGlyph": "E",
+  "configSchema": [
+    { "key": "suffix", "type": "text",
+      "label": "ข้อความต่อท้ายคำตอบ" }
+  ],
+  "permissions": [
+    { "id": "service:agent",
+      "name": "เรียก Agent service" }
+  ]
+}</code></pre></section>
+<section class="section" id="screens"><p class="eyebrow">03 / PLUGIN WINDOW</p><h2>UI ปลั๊กอินเปิดแยกเป็นหน้าต่างได้</h2><p>จากหน้าหลักกด “เปิดหน้าแยก” เพื่อเปิดหน้าต่างของปลั๊กอิน หน้านี้ยังส่ง action กลับไปที่ Cordis host และแสดงผลจาก service ที่เรียก</p><figure class="plugin-shot"><img src="assets/plugin-window-search.png" alt="หน้าต่างแยกของ Echo Plugin Console พร้อมผลค้นจาก demoData"><figcaption>ภาพจากแอป Electron จริง · ค้น “web” แล้วได้ข้อมูลจาก demoData service</figcaption></figure><div class="flow"><article><b>เช็ก service</b><p>เรียก <code>agent</code>, <code>demoData</code> และตรวจ service <code>echoTools</code></p></article><i>→</i><article><b>ค้นข้อมูล</b><p>ค้นผ่าน <code>demoData.search()</code> และแสดงผลในหน้าต่างแยก</p></article><i>→</i><article><b>ทดสอบส่งข้อความ</b><p>เรียก <code>agent:reply</code> พร้อมแสดงคำตอบและ trace</p></article></div></section>
+<section class="section split" id="run"><div><p class="eyebrow">05 / REFRESH</p><h2>วางไฟล์แล้วรีเฟรช</h2><p>วางปลั๊กอินในโฟลเดอร์ของแอป แล้วกดรีเฟรชโดยไม่ต้องปิดแอป</p><pre><code>plugins/
+  quick.plugin.mjs
+  my-addon/
+    plugin.mjs</code></pre><p>ใช้ไฟล์ที่เชื่อถือได้เท่านั้น เพราะปลั๊กอินทำงานในโปรเซสหลัก</p></div><div class="result"><p class="eyebrow">RUNTIME TESTS</p><strong>5 / 5 ผ่าน</strong><p>โหลด, อัปเดต, ถอด, ตั้งค่า, ค้นข้อมูล และเรียก service</p><a href="../REPORT_TH.md">รายงานทดสอบ ↗</a><p><a href="../README_TH.md">คู่มือเขียนปลั๊กอิน ↗</a></p></div></section>
+<section class="section"><p class="eyebrow">ข้อจำกัด</p><p>Cordis API ยังอยู่ระหว่างพัฒนา รุ่นนี้ pin `4.0.0-rc.15` เพื่อทำซ้ำผลได้ เดโมยังไม่มี plugin marketplace หรือ sandbox แยกโปรเซส</p><a href="https://github.com/cordiverse/cordis">Cordis upstream ↗</a></section></main><footer>CORDIS PLUGIN LAB · Local learning demo</footer></body></html>

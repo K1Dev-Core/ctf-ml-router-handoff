@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plugin Manager · Cordis</title>
+  <link rel="stylesheet" href="./plugins-manager.css">
+</head>
+<body>
+  <div class="manager-shell">
+    <header class="manager-header">
+      <div><div class="eyebrow">CORDIS / ADD-ON MANAGER</div><h1>จัดการปลั๊กอิน</h1><p id="plugin-folder"></p></div>
+      <button id="refresh" class="primary-button" type="button">ตรวจและรีเฟรช</button>
+    </header>
+    <div class="manager-body">
+      <aside class="plugin-sidebar">
+        <div class="sidebar-heading"><span>ปลั๊กอินที่พบ</span><span id="plugin-total">0</span></div>
+        <div id="plugin-list" class="manager-plugin-list"></div>
+        <div id="plugin-errors" class="manager-errors"></div>
+      </aside>
+      <main id="plugin-detail" class="plugin-detail"><div class="placeholder">เลือกปลั๊กอินเพื่อดูรายละเอียดและตั้งค่า</div></main>
+    </div>
+    <footer class="manager-footer">สิทธิ์ด้านล่างอ่านจาก plugin.json และยังไม่ถูกจำกัดด้วย sandbox · โค้ดปลั๊กอินทำงานในโปรเซสหลัก</footer>
+  </div>
+  <script type="module" src="./plugins-manager.js"></script>
+</body>
+</html>

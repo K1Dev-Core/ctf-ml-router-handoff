@@ -1,0 +1,48 @@
+{
+  "id": "echo-addon",
+  "name": "Echo Enhancer",
+  "version": "1.2.0",
+  "description": "ตัวอย่างปลั๊กอินที่ใช้ service, hook, event และเพิ่มหน้าต่าง UI ของตัวเอง",
+  "iconGlyph": "E",
+  "configSchema": [
+    {
+      "key": "suffix",
+      "label": "ข้อความต่อท้ายคำตอบ",
+      "type": "text",
+      "default": "ส่วนเสริม Echo ทำงานผ่าน hook ของ Cordis",
+      "description": "ข้อความที่ปลั๊กอินเติมท้ายผลจาก AgentCore"
+    }
+  ],
+  "permissions": [
+    {
+      "id": "service:agent",
+      "name": "เรียก Agent service",
+      "description": "ส่งข้อความทดสอบให้บริการตอบกลับของแอป"
+    },
+    {
+      "id": "service:demoData",
+      "name": "อ่าน demoData service",
+      "description": "ค้นข้อมูลตัวอย่างภายในเดโม"
+    },
+    {
+      "id": "service:echoTools",
+      "name": "เปิด EchoTools service",
+      "description": "ให้ plugin อื่นอ่านจำนวน action ที่ทำงาน"
+    },
+    {
+      "id": "event:agent:reply",
+      "name": "Hook agent:reply",
+      "description": "อ่าน request และต่อข้อความเข้ากับ response ก่อนส่งกลับ"
+    },
+    {
+      "id": "event:chat:sent",
+      "name": "ฟัง chat:sent",
+      "description": "รับข้อความเพื่อบันทึกจำนวนตัวอักษรลง event log"
+    },
+    {
+      "id": "ui:window",
+      "name": "เพิ่ม UI และหน้าต่างแยก",
+      "description": "แสดงปุ่ม action และเปิด Echo Plugin Console เป็นหน้าต่างเดสก์ท็อป"
+    }
+  ]
+}

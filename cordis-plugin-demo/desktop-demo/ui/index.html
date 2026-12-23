@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cordis Plugin Lab</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <div class="brand"><span class="brand-mark">C</span><span>Cordis Plugin Lab</span></div>
+      <div class="rail-section">
+        <div class="section-label">ระบบ</div>
+        <div class="system-row"><span class="status-dot"></span><span>Cordis core</span><span id="cordis-version" class="version">—</span></div>
+        <div class="system-row"><span class="status-dot"></span><span>Agent service</span><span id="core-state" class="version">—</span></div>
+      </div>
+      <div class="rail-section plugins-section">
+        <div class="section-heading"><span class="section-label">ปลั๊กอิน</span><span id="plugin-count" class="count">0</span></div>
+        <div id="plugin-list" class="plugin-list"></div>
+        <button id="refresh-plugins" class="secondary-button" type="button">รีเฟรชปลั๊กอิน</button>
+        <button id="manage-plugins" class="secondary-button" type="button">จัดการและตั้งค่าปลั๊กอิน</button>
+        <div id="refresh-status" class="refresh-status">กำลังอ่านไฟล์…</div>
+        <div id="plugins-path" class="plugins-path"></div>
+        <div id="plugin-errors" class="plugin-errors"></div>
+      </div>
+      <div class="rail-note">เดโมนี้ใช้คำตอบจำลองในเครื่อง ไม่มีการเรียกบริการ AI ภายนอก</div>
+      <a class="site-link" href="../../presentation-site/index.html" target="_blank">ดูผังการทำงาน</a>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div><div class="eyebrow">DESKTOP ADD-ON DEMO</div><h1>Agent workspace</h1></div>
+        <div class="runtime-badge"><span class="status-dot"></span>ระบบพร้อม</div>
+      </header>
+
+      <section id="conversation" class="conversation" aria-live="polite">
+        <div id="empty-state" class="empty-state">
+          <div class="empty-title">เริ่มจากส่งข้อความ</div>
+          <p>ลองพิมพ์คำถาม แล้วสังเกตว่า Cordis ส่งข้อความผ่านบริการและ hook ของปลั๊กอินอย่างไร</p>
+        </div>
+      </section>
+
+      <form id="composer" class="composer">
+        <textarea id="message-input" rows="2" maxlength="2000" placeholder="พิมพ์ข้อความสำหรับเดโม" aria-label="ข้อความ"></textarea>
+        <div class="composer-footer"><span>Enter เพื่อส่ง · Shift+Enter ขึ้นบรรทัดใหม่</span><button id="send-button" type="submit">ส่ง</button></div>
+      </form>
+    </main>
+
+    <aside class="inspector">
+      <div class="inspector-header"><div class="eyebrow">PLUGIN INSPECTOR</div><h2>การทำงาน</h2></div>
+      <section class="panel plugin-panel">
+        <div class="panel-title">ส่วนเสริมที่ติดตั้ง</div>
+        <div id="plugin-detail" class="plugin-detail"><div class="muted">กำลังอ่านสถานะ…</div></div>
+      </section>
+      <section class="panel plugin-console-panel">
+        <div class="panel-title">หน้าของปลั๊กอิน</div>
+        <div id="plugin-ui-area" class="plugin-ui-area"><div class="muted">ปลั๊กอินที่มี UI จะแสดงตรงนี้</div></div>
+      </section>
+      <section class="panel trace-panel">
+        <div class="panel-title">ลำดับ hook ของคำตอบล่าสุด</div>
+        <ol id="trace-list" class="trace-list"><li class="muted">ส่งข้อความเพื่อเริ่มดูขั้นตอน</li></ol>
+      </section>
+      <section class="panel log-panel">
+        <div class="panel-title">เหตุการณ์ Cordis</div>
+        <div id="event-log" class="event-log"></div>
+      </section>
+      <div class="inspector-foot">เปิดปลั๊กอินแล้วการ์ดจะถูกเพิ่ม · ปิดแล้ว Cordis จะถอด hook และ UI contribution</div>
+    </aside>
+  </div>
+  <script type="module" src="./renderer.js"></script>
+</body>
+</html>
